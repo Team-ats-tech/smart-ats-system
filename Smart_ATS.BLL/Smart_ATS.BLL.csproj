@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Smart_ATS.DAL\Smart_ATS.DAL.csproj" />
+  </ItemGroup>
+
 </Project>

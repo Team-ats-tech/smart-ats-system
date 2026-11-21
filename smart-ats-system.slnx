@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="Amart_ATS.DAL/Amart_ATS.DAL.csproj" Id="6251b0d2-126f-43c9-8967-d3f97e938a56" />
-  <Project Path="Smart_ATS.BLL/Smart_ATS.BLL.csproj" Id="59f6f3f2-b1ea-4256-ac01-5b5381f36bfd" />
+  <Project Path="Smart_ATS.BLL/Smart_ATS.BLL.csproj" Id="56d4df1a-1e45-4934-b914-9b9189349b32" />
+  <Project Path="Smart_ATS.DAL/Smart_ATS.DAL.csproj" Id="c336e562-eae7-4608-97ae-69c61c7cd36b" />
   <Project Path="Smart_ATS.PL/Smart_ATS.PL.csproj" />
 </Solution>
