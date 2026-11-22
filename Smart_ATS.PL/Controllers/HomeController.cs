@@ -8,7 +8,23 @@ namespace Smart_ATS.PL.Controllers
     {
         public IActionResult Index()
         {
-            return View();
+            if (!User.Identity.IsAuthenticated)
+            {
+                return RedirectToAction("Login", "Account");
+            }
+            if (User.IsInRole("Admin"))
+            {
+                return RedirectToAction("Index", "Admin");
+            }
+            else if (User.IsInRole("Recruiter"))
+            {
+                return RedirectToAction("Index", "Recruiter");
+            }
+            else if (User.IsInRole("Candidate"))
+            {
+                return RedirectToAction("Index", "Candidate");
+            }
+            return RedirectToAction("Login", "Account");
         }
 
         public IActionResult Privacy()
