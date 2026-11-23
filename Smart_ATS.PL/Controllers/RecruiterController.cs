@@ -4,6 +4,7 @@ namespace Smart_ATS.PL.Controllers
 {
     public class RecruiterController : Controller
     {
+
         public IActionResult Index (int? Id)
         {
             if (Id.HasValue)

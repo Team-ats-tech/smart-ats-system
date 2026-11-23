@@ -12,7 +12,7 @@ namespace Smart_ATS.DAL.Contexts
         public DbSet<Application> Applications => Set<Application>();
         public DbSet<ApplicationStatusHistory> ApplicationStatusHistories => Set<ApplicationStatusHistory>();
         public DbSet<Skill> Skills => Set<Skill>();
-        //public DbSet<ErrorViewModel> ErrorViewModel => Set<ErrorViewModel>();
+        public DbSet<ErrorViewModel> ErrorViewModel => Set<ErrorViewModel>();
         public DbSet<MatchResult> MatchResults => Set<MatchResult>();
 
 

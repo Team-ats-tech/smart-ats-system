@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Smart_ATS.DAL.Models;
 
 namespace Smart_ATS.DAL.Repositories.Interfaces
 {
-    internal class IMatchResultRepo
+    public interface IMatchResultRepo : IGenericRepository<MatchResult>
     {
     }
 }

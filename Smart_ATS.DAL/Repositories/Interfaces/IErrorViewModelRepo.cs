@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Smart_ATS.DAL.Models;
 
 namespace Smart_ATS.DAL.Repositories.Interfaces
 {
-    internal interface IViewModelRepo
+    public interface IErrorViewModelRepo : IGenericRepository<ErrorViewModel>
     {
     }
 }

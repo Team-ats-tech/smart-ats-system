@@ -1,7 +1,7 @@
 ﻿
 namespace Smart_ATS.DAL.Repositories.Interfaces
 {
-    internal interface IGenericRepository<T> where T : class
+    public interface IGenericRepository<T> where T : class 
     {
         List<T> GetAll();
         T? GetById(int id);

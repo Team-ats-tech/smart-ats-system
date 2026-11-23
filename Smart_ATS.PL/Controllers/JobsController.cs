@@ -1,9 +1,15 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Smart_ATS.DAL.Repositories.Interfaces;
 
 namespace Smart_ATS.PL.Controllers
 {
     public class JobsController : Controller
     {
+        private readonly IJobSkillRepo _jobSkillRepo;
+        public JobsController(IJobSkillRepo jobSkillRepo)
+        {
+            _jobSkillRepo = jobSkillRepo;
+        }
         public IActionResult Details(int id)
         {
             // Logic to retrieve job details by id
