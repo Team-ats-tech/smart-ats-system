@@ -25,7 +25,7 @@ namespace Smart_ATS.BLL.Services
         {
             // Below is an example of how you can handle LogRequest event and provide 
             // custom logging implementation for it
-            context.LogRequest += new EventHandler(OnLogRequest);
+            //context.LogRequest += new EventHandler(OnLogRequest);
         }
 
         #endregion

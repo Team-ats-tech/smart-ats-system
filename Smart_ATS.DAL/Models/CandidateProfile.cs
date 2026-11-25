@@ -6,7 +6,7 @@ namespace Smart_ATS.DAL.Models
     {
 
         protected int counter = 1;
-        protected CandidateProfile()
+        public CandidateProfile()
         {
             Id = counter++;
         }

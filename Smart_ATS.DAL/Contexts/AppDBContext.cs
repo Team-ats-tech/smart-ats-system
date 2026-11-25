@@ -1,10 +1,11 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Smart_ATS.DAL.Models;
 
 namespace Smart_ATS.DAL.Contexts
 {
-    public class AppDBContext : DbContext /*, IdentityDbContext*/
+    public class AppDBContext : IdentityDbContext<ApplicationUser, IdentityRole, string>
     {
         public DbSet<CandidateProfile> CandidateProfiles => Set<CandidateProfile>();
         public DbSet<Job> Jobs => Set<Job>();
@@ -17,16 +18,25 @@ namespace Smart_ATS.DAL.Contexts
 
 
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        protected AppDBContext()
         {
-            if (!optionsBuilder.IsConfigured)
-            {
-                optionsBuilder.UseSqlServer("Server=.\\SQLEXPRESS;Database=Smart_ATS;Trusted_Connection=true;MultipleActiveResultSets=true;trust server certificate=true;");
-            }
         }
+
+        public AppDBContext(DbContextOptions options) : base(options)
+        {
+        }
+
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    if (!optionsBuilder.IsConfigured)
+        //    {
+        //        optionsBuilder.UseSqlServer("Server=.\\SQLEXPRESS;Database=Smart_ATS;Trusted_Connection=true;MultipleActiveResultSets=true;trust server certificate=true;");
+        //    }
+        //}
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDBContext).Assembly);
         }
 

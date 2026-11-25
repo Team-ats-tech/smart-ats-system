@@ -5,7 +5,7 @@ namespace Smart_ATS.DAL.Models
     public class Skill
     {
         protected int counter = 1;
-        protected Skill()
+        public Skill()
         {
             Id = counter++;
         }
