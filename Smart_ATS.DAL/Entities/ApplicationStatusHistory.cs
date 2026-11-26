@@ -1,6 +1,7 @@
+using Smart_ATS.DAL.Enums;
 using System.ComponentModel.DataAnnotations;
 
-namespace Smart_ATS.DAL.Models
+namespace Smart_ATS.DAL.Entities
 {
     public class ApplicationStatusHistory
     {

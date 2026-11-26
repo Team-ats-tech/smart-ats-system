@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Smart_ATS.DAL.Models
+namespace Smart_ATS.DAL.Entities
 {
     // Join entity: a skill required by a job, with an importance weight (1-5)
     public class JobSkill

@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Smart_ATS.DAL.Models;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Smart_ATS.DAL.Entities;
 namespace Smart_ATS.DAL.Configrations
 {
     internal class SkillConfigration : IEntityTypeConfiguration<Skill>

@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Smart_ATS.DAL.Models;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Smart_ATS.DAL.Entities;
 
 namespace Smart_ATS.DAL.Configrations
 {
@@ -10,7 +10,6 @@ namespace Smart_ATS.DAL.Configrations
         {
             builder.ToTable("CandidateProfile");
 
-            builder.HasKey(x => x.Id);
 
             builder.HasOne(cp => cp.User)
                 .WithOne(u => u.CandidateProfile)

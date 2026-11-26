@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Smart_ATS.DAL.Models;
+using Smart_ATS.DAL.Entities;
 
 namespace Smart_ATS.DAL.Contexts
 {
@@ -13,10 +13,11 @@ namespace Smart_ATS.DAL.Contexts
             var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
             var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
 
+
             await context.Database.MigrateAsync();
 
             // Roles
-            string[] roles = { "Recruiter", "Candidate" };
+            string[] roles = { "Recruiter", "Candidate", "Admin" };
             foreach (var role in roles)
             {
                 if (!await roleManager.RoleExistsAsync(role))
@@ -25,6 +26,8 @@ namespace Smart_ATS.DAL.Contexts
                 }
             }
 
+            // Demo admin
+            await CreateUserIfNotExists(userManager, "admin@sats.com", "Admin@123", "Demo Admin", "Admin");
             // Demo recruiter
             await CreateUserIfNotExists(userManager, "recruiter@sats.com", "Recruiter@123", "Demo Recruiter", "Recruiter");
             // Demo candidate

@@ -1,10 +1,10 @@
 using Smart_ATS.BLL.Services;
 using Smart_ATS.DAL.Contexts;
-using Smart_ATS.DAL.Models;
 using Smart_ATS.DAL.Repositories.Classes;
 using Smart_ATS.DAL.Repositories.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Smart_ATS.DAL.Entities;
 
 
 

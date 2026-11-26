@@ -1,16 +1,12 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Smart_ATS.DAL.Models
+namespace Smart_ATS.DAL.Entities
 {
     public class CandidateProfile
     {
 
-        protected int counter = 1;
-        public CandidateProfile()
-        {
-            Id = counter++;
-        }
-        public int Id { get; }
+
+        public int Id { get; set; }
 
         [Required]
         public string UserId { get; set; } = string.Empty;

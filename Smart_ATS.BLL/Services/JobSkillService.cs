@@ -1,4 +1,4 @@
-﻿using Smart_ATS.DAL.Models;
+﻿using Smart_ATS.DAL.Entities;
 using Smart_ATS.DAL.Repositories.Classes;
 
 namespace Smart_ATS.BLL.Services

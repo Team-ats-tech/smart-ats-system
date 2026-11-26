@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Smart_ATS.DAL.Models;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Smart_ATS.DAL.Entities;
 
 namespace Smart_ATS.DAL.Configrations
 {
@@ -9,8 +9,6 @@ namespace Smart_ATS.DAL.Configrations
         public void Configure(EntityTypeBuilder<ApplicationUser> builder)
         {
             builder.ToTable("ApplicationUser");
-
-            builder.HasKey(au => au.Id);
 
             builder.Property(au => au.Email)
                 .IsRequired()

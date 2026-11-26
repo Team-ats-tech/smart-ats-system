@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Smart_ATS.DAL.Models;
+using Smart_ATS.DAL.Entities;
 
 namespace Smart_ATS.DAL.Configrations
 {

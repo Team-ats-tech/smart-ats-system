@@ -14,6 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Smart_ATS.Core\Smart_ATS.Core.csproj" />
     <ProjectReference Include="..\Smart_ATS.DAL\Smart_ATS.DAL.csproj" />
   </ItemGroup>
 

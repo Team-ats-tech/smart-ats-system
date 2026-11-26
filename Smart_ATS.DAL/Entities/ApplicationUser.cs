@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
 
-namespace Smart_ATS.DAL.Models
+namespace Smart_ATS.DAL.Entities
 {
     public class ApplicationUser : IdentityUser
     {

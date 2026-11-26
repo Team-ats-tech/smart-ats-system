@@ -1,4 +1,4 @@
-namespace Smart_ATS.DAL.Models
+namespace Smart_ATS.DAL.Enums
 {
     public enum ApplicationStatus
     {

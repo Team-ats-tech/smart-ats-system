@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using Smart_ATS.DAL.Models;
+using Smart_ATS.DAL.Entities;
 using System.Diagnostics;
 
 namespace Smart_ATS.PL.Controllers
