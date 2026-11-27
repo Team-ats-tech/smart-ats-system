@@ -5,8 +5,8 @@ namespace Smart_ATS.BLL.Services
 {
     public class JobService : IHttpModule
     {
-        private readonly JobRepo _jobRepo;
-        public JobService(JobRepo jobRepo) => _jobRepo = jobRepo;
+        private readonly JobRepository _jobRepo;
+        public JobService(JobRepository jobRepo) => _jobRepo = jobRepo;
 
 
 

@@ -5,22 +5,23 @@ namespace Smart_ATS.DAL.Entities
 {
     public class ApplicationStatusHistory
     {
-        protected int counter = 1;
-        protected ApplicationStatusHistory()
-        {
-            Id = counter++;
-        }
-        public int Id { get; }
+        public int Id { get; set; }
 
         public int ApplicationId { get; set; }
         public Application Application { get; set; } = null!;
 
-        public ApplicationStatus Status { get; set; }
+        public ApplicationStage FromStatus { get; set; }
+        public ApplicationStage ToStatus { get; set; }
 
-        public DateTime ChangedDate { get; set; } = DateTime.UtcNow;
+        public string? ChangedById { get; set; }
+        public ApplicationUser? ChangedBy { get; set; }
 
-        [StringLength(500)]
+        public DateTime ChangedAt { get; set; } = DateTime.UtcNow;
+
         public string? Note { get; set; }
+
+        /// <summary>Required only when ToStatus == Rejected (FR-PIPE-03).</summary>
+        public string? RejectionReason { get; set; }
     }
 }
 

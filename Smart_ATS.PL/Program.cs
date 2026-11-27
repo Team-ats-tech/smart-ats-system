@@ -26,9 +26,7 @@ namespace Smart_ATS.PL
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
-            builder.Services.AddScoped<ICadidateProfileRepo, CandidateProfileRepo>();
-            builder.Services.AddScoped<IJobRepo, JobRepo>();
-            builder.Services.AddScoped<IJobSkillRepo, JobSkillRepo>();
+            builder.Services.AddScoped<IJobRepository, JobRepository>();
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
             {
                 options.Password.RequireDigit = false;

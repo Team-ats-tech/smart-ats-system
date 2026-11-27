@@ -4,12 +4,9 @@ namespace Smart_ATS.BLL.Services
 {
     public class ApplicationService : IHttpModule
     {
-        private readonly ApplicationRepo _applicationRepo;
+        private readonly ApplicationRepository _applicationRepo;
 
-        public ApplicationService(ApplicationRepo applicationRepo) => _applicationRepo = applicationRepo;
-
-
-
+        public ApplicationService(ApplicationRepository applicationRepo) => _applicationRepo = applicationRepo;
 
         /// <summary>
         /// You will need to configure this module in the Web.config file of your

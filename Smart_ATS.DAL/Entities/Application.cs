@@ -7,36 +7,41 @@ namespace Smart_ATS.DAL.Entities
     
     public class Application
     {
-        protected static int counter = 1;        
-        protected Application()
-        {
-            Id = counter++;
-        }
-        
-        public int Id { get; }
+        public int Id { get; set; }
 
-        public int JobId { get; set; }
-        public Job Job { get; set; } = null!;
+    public int JobId { get; set; }
+    public Job Job { get; set; } = null!;
 
-        public int CandidateProfileId { get; set; }
-        public CandidateProfile CandidateProfile { get; set; } = null!;
+    public string CandidateId { get; set; } = string.Empty;
+    public ApplicationUser Candidate { get; set; } = null!;
 
-        // Path to the uploaded CV file (relative to wwwroot)
-        [StringLength(500)]
-        public string? CvFilePath { get; set; }
+    /// <summary>Stored (GUID) file name of the frozen CV copy.</summary>
+    public string CvSnapshotFile { get; set; } = string.Empty;
 
-        // Raw text extracted from the CV
-        public string? CvText { get; set; }
+    /// <summary>Frozen extracted data (skills/experience/education) as JSON, taken at submission time.</summary>
+    public string CvSnapshotData { get; set; } = string.Empty;
 
-        // Skills detected in the CV (comma-separated skill names)
-        public string? ExtractedSkills { get; set; }
+    public ApplicationStage Status { get; set; } = ApplicationStage.Submitted;
 
-        public ApplicationStatus Status { get; set; } = ApplicationStatus.Submitted;
+    /// <summary>0–100 snapshot score, frozen at submission and changed only by a confirmed recompute (BR-06).</summary>
+    public int MatchScore { get; set; }
 
-        [Display(Name = "Applied On")]
-        public DateTime AppliedDate { get; set; } = DateTime.UtcNow;
+    /// <summary>Full explanatory report (MatchResult from SmartATS.Core), stored as JSON (FR-MATCH-06).</summary>
+    public string MatchReport { get; set; } = string.Empty;
 
-        public MatchResult? MatchResult { get; set; }
-        public ICollection<ApplicationStatusHistory> StatusHistory { get; set; } = new List<ApplicationStatusHistory>();
+    public int WeightsVersionUsed { get; set; }
+
+    /// <summary>True if the candidate manually corrected the parsed experience (FR-PARSE-09).</summary>
+    public bool YearsEdited { get; set; }
+
+    /// <summary>True if the candidate manually corrected the parsed education (FR-PARSE-09).</summary>
+    public bool EducationEdited { get; set; }
+
+    public DateTime SubmittedAt { get; set; } = DateTime.UtcNow;
+    public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+
+    public ICollection<ApplicationStatusHistory> StatusHistory { get; set; } = new List<ApplicationStatusHistory>();
+    public ICollection<RecruiterNote> Notes { get; set; } = new List<RecruiterNote>();
+    public Interview? Interview { get; set; }
     }
 }

@@ -5,8 +5,8 @@ namespace Smart_ATS.PL.Controllers
 {
     public class ApplicationsController : Controller
     {
-        private readonly IJobRepo _jobRepo;
-        public ApplicationsController(IJobRepo jobRepo)
+        private readonly IJobRepository _jobRepo;
+        public ApplicationsController(IJobRepository jobRepo)
         {
             _jobRepo = jobRepo;
         }

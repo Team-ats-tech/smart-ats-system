@@ -1,44 +1,36 @@
+using Smart_ATS.DAL.Enums;
 using System.ComponentModel.DataAnnotations;
-
 namespace Smart_ATS.DAL.Entities
 {
     public class Job
     {
-        protected int counter = 1;
-        protected Job()
-        {
-            Id = counter++;
-        }
-        public int Id { get; }
+        public int Id { get; set; }
 
-        [Required]
-        [StringLength(200)]
+        public string RecruiterId { get; set; } = string.Empty;
+        public ApplicationUser Recruiter { get; set; } = null!;
+
         public string Title { get; set; } = string.Empty;
-
-        [StringLength(100)]
-        public string? Company { get; set; }
-
-        [StringLength(100)]
-        public string? Location { get; set; }
-
-        [Required]
-        [StringLength(4000)]
         public string Description { get; set; } = string.Empty;
+        public string Location { get; set; } = string.Empty;
+        public EmploymentType EmploymentType { get; set; }
 
-        [Display(Name = "Minimum Years of Experience")]
-        [Range(0, 50)]
-        public int MinYearsExperience { get; set; } = 0;
+        public int MinYearsExperience { get; set; }
+        public EducationLevel MinEducationLevel { get; set; }
 
-        [Display(Name = "Posted On")]
-        [DataType(DataType.Date)]
-        public DateTime PostedDate { get; set; } = DateTime.UtcNow;
+        public JobStatus Status { get; set; } = JobStatus.Draft;
+        public DateTime ClosingDate { get; set; }
 
-        [Display(Name = "Active")]
-        public bool IsActive { get; set; } = true;
+        // Matching weights — must total 100 (BR-01); validated in the BLL, not here.
+        public int WeightRequired { get; set; } = 50;
+        public int WeightPreferred { get; set; } = 15;
+        public int WeightExperience { get; set; } = 25;
+        public int WeightEducation { get; set; } = 10;
 
-        // The recruiter who posted job
-        public string? RecruiterId { get; set; }
-        public ApplicationUser? Recruiter { get; set; }
+        /// <summary>Bumped whenever weights/skills change on a job that already has applications (FR-JOB-06).</summary>
+        public int WeightsVersion { get; set; } = 1;
+
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
         public ICollection<JobSkill> JobSkills { get; set; } = new List<JobSkill>();
         public ICollection<Application> Applications { get; set; } = new List<Application>();

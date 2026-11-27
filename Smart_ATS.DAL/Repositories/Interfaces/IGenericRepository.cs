@@ -3,11 +3,11 @@ namespace Smart_ATS.DAL.Repositories.Interfaces
 {
     public interface IGenericRepository<T> where T : class 
     {
-        List<T> GetAll();
-        T? GetById(int id);
-        void Add(T entity);
-        void Update(T entity);
-        void Delete(T entity);
-        void Save();
+        Task<IEnumerable<T>> GetAllAsync();
+        Task<T?> GetByIdAsync(int id);
+        Task Addasync(T entity);
+        Task Updateasync(T entity);
+        Task Deleteasync(T entity);
+        Task Saveasync();
     }
 }
