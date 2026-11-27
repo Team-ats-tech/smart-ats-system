@@ -8,9 +8,6 @@ namespace Smart_ATS.DAL.Configurations
     {
         public void Configure(EntityTypeBuilder<Job> builder)
         {
-            builder.ToTable("Job");
-
-            builder.HasKey(x => x.Id);
 
             builder.HasOne(j => j.Recruiter)
                 .WithMany(u => u.PostedJobs)

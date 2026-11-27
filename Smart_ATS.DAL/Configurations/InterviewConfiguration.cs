@@ -6,6 +6,7 @@ namespace Smart_ATS.DAL.Configurations
 {
     internal class InterviewConfiguration : IEntityTypeConfiguration<Interview>
     {
+        //(one-to-one with Application)
         public void Configure(EntityTypeBuilder<Interview> builder)
         {
             builder.HasOne(i => i.Application)

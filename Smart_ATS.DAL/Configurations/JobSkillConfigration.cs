@@ -8,7 +8,6 @@ namespace Smart_ATS.DAL.Configurations
     {
         public void Configure(EntityTypeBuilder<JobSkill> builder)
         {
-            builder.ToTable("JobSkill");
 
             builder.HasKey(x => new { x.JobId, x.SkillId });
 

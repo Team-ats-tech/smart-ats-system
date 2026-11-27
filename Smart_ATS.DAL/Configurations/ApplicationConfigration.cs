@@ -9,8 +9,8 @@ namespace Smart_ATS.DAL.Configuration
 
         public void Configure(EntityTypeBuilder<Application> builder)
         {
-            builder.HasIndex(a => new { a.CandidateId, a.JobId }).IsUnique(); // a candidate can apply to a job only once
-            
+            builder.HasIndex(a => new { a.CandidateId, a.JobId }).IsUnique(); // a candidate can apply to a job only once   BR-02: one application per job
+
             builder.HasOne(a => a.Candidate)
                 .WithMany(c => c.Applications)
                 .HasForeignKey(a => a.CandidateId)
