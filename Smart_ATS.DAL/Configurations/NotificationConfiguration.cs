@@ -12,7 +12,7 @@ namespace Smart_ATS.DAL.Configurations
             builder.HasOne(n => n.User)
                 .WithMany(u => u.Notifications)
                 .HasForeignKey(n => n.UserId)
-                .OnDelete(DeleteBehavior.Cascade); // relation #11  
+                .OnDelete(DeleteBehavior.Cascade); // relation #6
 
         }
     }

@@ -8,6 +8,5 @@ namespace Smart_ATS.DAL.Repositories.Interfaces
         Task Addasync(T entity);
         Task Updateasync(T entity);
         Task Deleteasync(T entity);
-        Task Saveasync();
     }
 }

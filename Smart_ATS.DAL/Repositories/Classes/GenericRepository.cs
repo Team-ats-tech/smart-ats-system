@@ -33,19 +33,16 @@ namespace Smart_ATS.DAL.Repositories.Classes
  
         public async Task<T?> GetByIdAsync(int id) => await dbSet.FindAsync(id);
 
-        public Task Saveasync()
-        {
-            throw new NotImplementedException();
-        }
 
-        public Task Updateasync(T entity)
+        public async Task Updateasync(T entity)
         {
-            throw new NotImplementedException();
+            dbSet.Update(entity);
+            await context.SaveChangesAsync();
         }
 
         public void Dispose()
         {
-            throw new NotImplementedException();
+            context?.Dispose();
         }
     }
 }

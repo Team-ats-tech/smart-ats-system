@@ -11,12 +11,12 @@ namespace Smart_ATS.DAL.Configurations
            builder.HasOne(rn => rn.Application)
                 .WithMany(a => a.Notes)
                 .HasForeignKey(rn => rn.ApplicationId)
-                .OnDelete(DeleteBehavior.Cascade); // relation #11
+                .OnDelete(DeleteBehavior.Cascade); // relation #15
            
             builder.HasOne(rn => rn.Author)
                 .WithMany()
                 .HasForeignKey(rn => rn.AuthorId)
-                .OnDelete(DeleteBehavior.Restrict); // relation #11 
+                .OnDelete(DeleteBehavior.Restrict); // relation #5 
         }
 
     }

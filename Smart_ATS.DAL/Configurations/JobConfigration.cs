@@ -12,8 +12,8 @@ namespace Smart_ATS.DAL.Configurations
             builder.HasOne(j => j.Recruiter)
                 .WithMany(u => u.PostedJobs)
                 .HasForeignKey(j => j.RecruiterId)
-                .OnDelete(DeleteBehavior.Restrict);
-        
+                .OnDelete(DeleteBehavior.Restrict); // relation #2 — disable the account, never delete its jobs
+
         }
     }
 }

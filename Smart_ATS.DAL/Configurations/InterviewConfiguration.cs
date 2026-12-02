@@ -6,13 +6,14 @@ namespace Smart_ATS.DAL.Configurations
 {
     internal class InterviewConfiguration : IEntityTypeConfiguration<Interview>
     {
-        //(one-to-one with Application)
+
         public void Configure(EntityTypeBuilder<Interview> builder)
         {
+            //(one-to-one with Application)
             builder.HasOne(i => i.Application)
                 .WithOne(a => a.Interview)
                 .HasForeignKey<Interview>(i => i.ApplicationId)
-                .OnDelete(DeleteBehavior.Cascade); // relation #10
+                .OnDelete(DeleteBehavior.Cascade); // relation #16
         }
     }
 }
