@@ -1,75 +1,119 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using Smart_ATS.BLL.ViewModel;
+using Smart_ATS.BLL.ViewModel.Cards;
+using Smart_ATS.BLL.ViewModel.Dashboards;
+using Smart_ATS.DAL.Entities;
+using Smart_ATS.DAL.Enums;
+using Smart_ATS.DAL.Repositories.Interfaces;
 
 namespace Smart_ATS.PL.Controllers
 {
-    public class AdminController : Controller
+
+    [Authorize(Roles = "Admin")]
+    public sealed class AdminController : Controller
     {
-        public IActionResult Index()
+        private readonly UserManager<ApplicationUser> _userManager;
+        private readonly ISkillRepository _skillRepository;
+
+        public AdminController(UserManager<ApplicationUser> userManager, ISkillRepository skillRepository)
         {
-            return View();
+            _userManager = userManager;
+            _skillRepository = skillRepository;
         }
 
-        public IActionResult ApproveReciuter(string email)
+        [HttpGet]
+        public async Task<IActionResult> Index()
         {
-            // Logic to approve the recruiter based on the provided email
-            // You can implement your own logic here, such as updating the database or sending notifications
-            // For demonstration purposes, let's assume the approval is successful
-            bool isApproved = true; // Replace with your actual approval logic
-            if (isApproved)
+            var pendingRecruiters = await _userManager.Users
+                .Where(user => user.Role == UserRole.Recruiter && user.ApprovalStatus == ApprovalStatus.Pending)
+                .OrderBy(user => user.CreatedAt)
+                .Select(user => new AdminUserCardViewModel
+                {
+                    Id = user.Id,
+                    FullName = user.FullName,
+                    Email = user.Email ?? string.Empty,
+                    CompanyName = user.CompanyName,
+                    CreatedAt = user.CreatedAt
+                })
+                .ToListAsync();
+            var skills = await _skillRepository.GetActiveAsync();
+            return View(new AdminDashboardViewModel { PendingRecruiters = pendingRecruiters, Skills = skills.ToArray() });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ApproveRecruiter(string id)
+        {
+            var recruiter = await FindRecruiterAsync(id);
+            if (recruiter is null)
+                return NotFound();
+
+            recruiter.ApprovalStatus = ApprovalStatus.Approved;
+            var result = await _userManager.UpdateAsync(recruiter);
+            if (!result.Succeeded)
             {
-                // Redirect to a success page or return a success message
-                return RedirectToAction("Index", "Admin"); // Redirect to the Admin index page
+                TempData["Error"] = string.Join(" ", result.Errors.Select(error => error.Description));
+                return RedirectToAction(nameof(Index));
             }
-            else
+            TempData["Success"] = "Recruiter approved.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RejectRecruiter(string id)
+        {
+            var recruiter = await FindRecruiterAsync(id);
+            if (recruiter is null)
+                return NotFound();
+
+            recruiter.ApprovalStatus = ApprovalStatus.Rejected;
+            recruiter.IsActive = false;
+            var result = await _userManager.UpdateAsync(recruiter);
+            if (!result.Succeeded)
             {
-                // Handle the case when approval fails
-                ModelState.AddModelError("", "Failed to approve the recruiter.");
-                return View("Index"); // Return to the Admin index page with an error message
+                TempData["Error"] = string.Join(" ", result.Errors.Select(error => error.Description));
+                return RedirectToAction(nameof(Index));
             }
+            TempData["Success"] = "Recruiter request rejected.";
+            return RedirectToAction(nameof(Index));
         }
 
-        public IActionResult RejectReciuter(string email)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AddSkill(AddSkillViewModel model)
         {
-            // Logic to reject the recruiter based on the provided email
-            // You can implement your own logic here, such as updating the database or sending notifications
-            // For demonstration purposes, let's assume the rejection is successful
-            bool isRejected = true; // Replace with your actual rejection logic
-            if (isRejected)
+            if (!ModelState.IsValid)
             {
-                // Redirect to a success page or return a success message
-                return RedirectToAction("Index", "Admin"); // Redirect to the Admin index page
+                TempData["Error"] = "Enter a valid skill name and category.";
+                return RedirectToAction(nameof(Index));
             }
-            else
+
+            if (await _skillRepository.FindByNameOrAliasAsync(model.Name.Trim()) is not null)
             {
-                // Handle the case when rejection fails
-                ModelState.AddModelError("", "Failed to reject the recruiter.");
-                return View("Index"); // Return to the Admin index page with an error message
+                TempData["Error"] = "A skill with that name already exists.";
+                return RedirectToAction(nameof(Index));
             }
+
+            await _skillRepository.Addasync(new Skill
+            {
+                Name = model.Name.Trim(),
+                Category = model.Category.Trim(),
+                IsActive = true
+            });
+            TempData["Success"] = "Skill added to the dictionary.";
+            return RedirectToAction(nameof(Index));
         }
 
-        public IActionResult ViewRecruiters()
+        private async Task<ApplicationUser?> FindRecruiterAsync(string id)
         {
-            // Logic to retrieve the list of recruiters from the database
-            // You can implement your own logic here, such as querying the database or calling a service
-            // For demonstration purposes, let's assume we have a list of recruiters
-            var recruiters = new List<string> { "john@example.com", "jane@example.com", "bob@example.com" };
-            return View(recruiters);
+            if (string.IsNullOrWhiteSpace(id))
+                return null;
+            var user = await _userManager.FindByIdAsync(id);
+            return user?.Role == UserRole.Recruiter ? user : null;
         }
-
-        public IActionResult ViewCandidates()
-        {
-            // Logic to retrieve the list of candidates from the database
-            // You can implement your own logic here, such as querying the database or calling a service
-            // For demonstration purposes, let's assume we have a list of candidates
-            var candidates = new List<string> { "alice@example.com", "charlie@example.com", "david@example.com" };
-            return View(candidates);
-        }
-
-        public IActionResult AddSkills()
-        {
-            // Logic to add skills to the system
-            // You can implement your own logic here, such as displaying a form or processing the submitted data
-            return View();
-        }  
     }
 }

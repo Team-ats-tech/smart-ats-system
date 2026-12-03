@@ -22,7 +22,7 @@ namespace Smart_ATS.DAL.Contexts
 
 
 
-        public AppDBContext(DbContextOptions options) : base(options)
+        public AppDBContext(DbContextOptions<AppDBContext> options) : base(options)
         {
         }
 

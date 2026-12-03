@@ -1,0 +1,35 @@
+@using Smart_ATS.BLL.ViewModel.Authentications
+@model RegisterPageViewModel
+@{
+	ViewData["Title"] = "Create account";
+}
+<section class="container container-app py-5" style="max-width:680px;">
+	<div class="panel p-4 p-md-5">
+		<div class="section-title"><span class="bar"></span><h1 class="h4 mb-0">Create your account</h1></div>
+		<p class="text-soft mb-4">Candidates can start right away. Recruiter accounts require administrator approval.</p>
+		<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+		<form asp-action="Register" method="post">
+			<div class="mb-3"><label asp-for="FullName" class="form-label"></label><input asp-for="FullName" class="form-control" autocomplete="name" /><span asp-validation-for="FullName" class="text-danger small"></span></div>
+			<div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" autocomplete="email" /><span asp-validation-for="Email" class="text-danger small"></span></div>
+			<div class="form-check mb-3"><input asp-for="IsRecruiter" class="form-check-input" id="isRecruiter" /><label asp-for="IsRecruiter" class="form-check-label"></label></div>
+			<div class="mb-3 d-none" id="companyField"><label asp-for="CompanyName" class="form-label"></label><input asp-for="CompanyName" class="form-control" /><span asp-validation-for="CompanyName" class="text-danger small"></span></div>
+			<div class="mb-3"><label asp-for="Password" class="form-label"></label><input asp-for="Password" class="form-control" data-strength-input data-strength-bar="#passwordBar" data-strength-label="#passwordLabel" autocomplete="new-password" /><div class="progress mt-2" style="height:5px"><div class="progress-bar" id="passwordBar"></div></div><div class="small text-faint" id="passwordLabel"></div><span asp-validation-for="Password" class="text-danger small"></span></div>
+			<div class="mb-3"><label asp-for="ConfirmPassword" class="form-label"></label><input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" /><span asp-validation-for="ConfirmPassword" class="text-danger small"></span></div>
+			<div class="form-check mb-4"><input asp-for="ConsentAccepted" class="form-check-input" /><label asp-for="ConsentAccepted" class="form-check-label text-soft">I accept the privacy policy and consent to my data being processed for recruitment.</label><span asp-validation-for="ConsentAccepted" class="text-danger small d-block"></span></div>
+			<button type="submit" class="btn btn-seal w-100">Create account</button>
+		</form>
+		<p class="text-center text-soft mt-4 mb-0">Already registered? <a asp-action="Login">Sign in</a></p>
+	</div>
+</section>
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+	<script>
+		const recruiterToggle = document.getElementById("isRecruiter") as HTMLInputElement | null;
+		const companyField = document.getElementById("companyField") as HTMLDivElement | null;
+		if (recruiterToggle && companyField) {
+			function updateCompanyField() { companyField.classList.toggle("d-none", !recruiterToggle!.checked); }
+			recruiterToggle.addEventListener("change", updateCompanyField);
+			updateCompanyField();
+		}
+	</script>
+}

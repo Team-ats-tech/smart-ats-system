@@ -1,7 +1,7 @@
 namespace Smart_ATS.DAL.Enums
 {
 
-    /// <summary>Whether a skill is mandatory or nice-to-have for a job (FR-JOB-02).</summary>
+    // Whether a skill is nice-to-have for a job (FR-JOB-02).</summary>
     public enum SkillType
     {
         Required = 0,

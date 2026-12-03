@@ -6,13 +6,13 @@ namespace Smart_ATS.DAL.Repositories.Interfaces
     {
         Task<Application?> GetDetailsAsync(int applicationId);
 
-        /// <summary>All applications for one job, used by the recruiter ranking dashboard (FR-DASH-01).</summary>
+        // recruiter dashboard for All applications for one job(FR-DASH-01)
         Task<IEnumerable<Application>> GetForJobAsync(int jobId);
 
-        /// <summary>All applications submitted by one candidate — "My applications" (FR-CAND-07).</summary>
+        // All applications submitted by one candidate —> My applications (FR-CAND-07)
         Task<IEnumerable<Application>> GetForCandidateAsync(string candidateId);
 
-        /// <summary>BR-02 check before accepting a new application for this job/candidate pair.</summary>
+        // BR-02 check before accepting a new application for this job/candidate pair
         Task<bool> ExistsAsync(int jobId, string candidateId);
 
         Task AddStatusHistoryAsync(ApplicationStatusHistory history);

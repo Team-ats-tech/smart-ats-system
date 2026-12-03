@@ -4,9 +4,8 @@ namespace Smart_ATS.Core.Matcing
 {
 
     /// <summary>
-    /// Implements the weighted, rule-based formula from SRS §6 exactly, including the weight
-    /// reallocation in §6.5. Verified by hand against every scenario in SRS §9.2 (TC-MATCH-01..09)
-    /// before shipping — see SmartATS.Core's README for the worked numbers.
+    /// Implements the weighted, rule-based formula from SRS Section #6 , including the weight
+    /// reallocation in #6.5. Verified against every scenario in SRS #9.2 (TC-MATCH-01..09)
     /// </summary>
     public class MatchingEngine : IMatchingEngine
     {
@@ -19,31 +18,27 @@ namespace Smart_ATS.Core.Matcing
             var matchedPreferred = job.PreferredSkills.Where(s => cvSkills.Contains(s)).ToList();
             var missingPreferred = job.PreferredSkills.Except(matchedPreferred, StringComparer.OrdinalIgnoreCase).ToList();
 
-            // ---- §6.3: each criterion's partial score (0..1), or null = "not applicable" ----
-            double? sRequired = job.RequiredSkills.Count == 0
-                ? null
-                : (double)matchedRequired.Count / job.RequiredSkills.Count;
+            // #6.3: each criterion's partial score (0..1), or null = "not applicable" 
+            double? sRequired = job.RequiredSkills.Count == 0? 
+                null : (double)matchedRequired.Count / job.RequiredSkills.Count;
 
-            double? sPreferred = job.PreferredSkills.Count == 0
-                ? null
-                : (double)matchedPreferred.Count / job.PreferredSkills.Count;
+            double? sPreferred = job.PreferredSkills.Count == 0 ? 
+                null : (double)matchedPreferred.Count / job.PreferredSkills.Count;
 
-            double? sExperience = job.MinYearsExperience <= 0
-                ? null
-                : Math.Min(cv.YearsOfExperience / job.MinYearsExperience, 1.0);
+            double? sExperience = job.MinYearsExperience <= 0 ?
+                null : Math.Min(cv.YearsOfExperience / job.MinYearsExperience, 1.0);
 
-            double? sEducation = job.MinEducationLevel == EducationLevel.None
-                ? null
-                : ComputeEducationScore(job.MinEducationLevel, cv.EducationLevel);
+            double? sEducation = job.MinEducationLevel == EducationLevel.None ?
+                null : ComputeEducationScore(job.MinEducationLevel, cv.EducationLevel);
 
-            // ---- §6.5: keep only the applicable criteria, reallocate their weights proportionally ----
+            // #6.5: keep criteria, reallocate their weights 
             var criteria = new List<(string Name, double? Partial, int Weight)>
-        {
-            ("Required skills", sRequired, job.Weights.Required),
-            ("Preferred skills", sPreferred, job.Weights.Preferred),
-            ("Experience", sExperience, job.Weights.Experience),
-            ("Education", sEducation, job.Weights.Education),
-        };
+            {
+                ("Required skills", sRequired, job.Weights.Required),
+                ("Preferred skills", sPreferred, job.Weights.Preferred),
+                ("Experience", sExperience, job.Weights.Experience),
+                ("Education", sEducation, job.Weights.Education),
+            };
 
             var applicable = criteria.Where(c => c.Partial.HasValue).ToList();
             var totalApplicableWeight = applicable.Sum(c => c.Weight);
@@ -73,7 +68,7 @@ namespace Smart_ATS.Core.Matcing
                     });
                 }
             }
-            // else: nothing was applicable at all -> finalScore stays null ("undetermined", §6.5 / TC-MATCH-05)
+            // else: all was not applicable -> finalScore become null ("undetermined", #6.5 / TC-MATCH-05)
 
             return new MatchResult
             {
@@ -89,7 +84,9 @@ namespace Smart_ATS.Core.Matcing
             };
         }
 
-        /// <summary>§6.3: 1 if the CV meets or exceeds the requirement; otherwise 1 - (0.5 × level gap), floored at 0.</summary>
+        /// <summary>
+        /// #6.3: 1 if the CV achieve the requirement, else 1 - (0.5 × level gap), floored at 0.
+        /// </summary>
         private static double ComputeEducationScore(EducationLevel required, EducationLevel actual)
         {
             if (actual >= required) return 1.0;
@@ -97,7 +94,9 @@ namespace Smart_ATS.Core.Matcing
             return Math.Max(0, 1.0 - 0.5 * gap);
         }
 
-        /// <summary>§6.8 — for display only, never used for filtering or automated decisions (BR-05).</summary>
+        /// <summary>
+        /// #6.8 — for display only, no for filtering and no for automated decisions (BR-05).
+        /// </summary>
         private static string DescribeLevel(int? score) => score switch
         {
             null => "Undetermined",

@@ -6,13 +6,13 @@ namespace Smart_ATS.DAL.Repositories.Interfaces
     {
         Task<IEnumerable<Job>> GetOpenJobsAsync();
 
-        /// <summary>All jobs (any status) owned by one recruiter (FR-DASH-07 / FR-JOB-05).</summary>
+        // All jobs (any status) owned by one recruiter (FR-DASH-07 / FR-JOB-05)
         Task<IEnumerable<Job>> GetByRecruiterAsync(string recruiterId);
 
-        /// <summary>A job with its JobSkills (and each Skill) eagerly loaded.</summary>
+        // A job with its JobSkills -> eager loaded
         Task<Job?> GetWithSkillsAsync(int jobId);
 
-        /// <summary>True if this recruiter owns this job — check before any edit/close (FR-JOB-05).</summary>
+        // True for recruiter owns this job — check before any edit/close (FR-JOB-05)
         Task<bool> IsOwnedByRecruiterAsync(int jobId, string recruiterId);
 
     }

@@ -12,7 +12,7 @@ namespace Smart_ATS.Core.Models
         public double DetectedYearsOfExperience { get; init; }
         public EducationLevel DetectedEducationLevel { get; init; }
 
-        /// <summary>FR-PARSE-11: true when no skills were found, or no experience could be measured.</summary>
+        /// FR-PARSE-11: true for no skills were found,
         public bool IsWeakExtraction { get; init; }
     }
 }

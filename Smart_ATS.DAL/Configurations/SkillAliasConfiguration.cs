@@ -8,7 +8,7 @@ namespace Smart_ATS.DAL.Configurations
     {
         public void Configure(EntityTypeBuilder<SkillAlias> builder)
         {
-            builder.HasIndex(a => a.Alias).IsUnique(); // an alias belongs to exactly one skill, system-wide
+            builder.HasIndex(a => a.Alias).IsUnique(); // an alias belongs to exactly one skill
             builder.HasOne(a => a.Skill)
                     .WithMany(s => s.Aliases)
                     .HasForeignKey(a => a.SkillId)

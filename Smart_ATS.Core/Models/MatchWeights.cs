@@ -1,7 +1,7 @@
 namespace Smart_ATS.Core.Models
 {
 
-    /// <summary>The four criterion weights from SRS §6.4. Must total 100 — validated by the BLL (BR-01), not here.</summary>
+    // The four criterion weights from SRS §6.4. Must total 100 — validated by the BLL (BR-01), not here
     public class MatchWeights
     {
         public int Required { get; init; } = 50;

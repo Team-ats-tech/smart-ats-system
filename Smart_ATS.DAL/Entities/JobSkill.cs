@@ -2,7 +2,7 @@ using Smart_ATS.DAL.Enums;
 using System.ComponentModel.DataAnnotations;
 namespace Smart_ATS.DAL.Entities
 {
-    // Join entity: a skill required by a job, with an importance weight (1-5)
+    // Join entity: an importance weight (1-5) for each skill in the job
     public class JobSkill
     {
         public int JobId { get; set; }

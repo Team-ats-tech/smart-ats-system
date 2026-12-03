@@ -14,9 +14,7 @@ namespace Smart_ATS.DAL.Configurations
                 .IsRequired()
                 .HasMaxLength(100);
 
-            builder.Property(au => au.PhoneNumber)
-                .IsRequired()
-                .HasMaxLength(15);
+
         }
     }
 }

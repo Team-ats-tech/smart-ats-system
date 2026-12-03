@@ -1,10 +1,10 @@
-//using SATS.Models;
+using Smart_ATS.DAL.Entities;
 
-//namespace SATS.Services
-//{
-//    public interface ISkillExtractionService
-//    {
-//        // Returns the names of known skills detected in the given text
-//        List<string> ExtractSkills(string text, IEnumerable<Skill> knownSkills);
-//    }
-//}
+namespace Smart_ATS.BLL.Services.Interfaces
+{
+
+    public interface ISkillExtractionService
+    {
+        IReadOnlyCollection<string> ExtractSkills(string text, IEnumerable<Skill> knownSkills);
+    }
+}

@@ -1,8 +1,13 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using Smart_ATS.BLL.ViewModel.Pages
+@model JobsPageViewModel
+@{
+    ViewData["Title"] = "Open jobs";
 }
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<header class="hero py-5"><div class="container container-app"><div class="row align-items-center g-5"><div class="col-lg-8"><h1 class="display-6 mb-3">Find a role that fits your skills</h1><p class="text-soft fs-5 mb-4">Explore open positions and preview how your CV matches each role before applying.</p><form asp-controller="Home" asp-action="Index" method="get" class="d-flex gap-2" role="search"><input class="form-control form-control-lg" type="search" name="search" value="@Model.Search" placeholder="Search a job title, location or skill" /><button class="btn btn-seal btn-lg px-4" type="submit"><i class="bi bi-search"></i></button></form></div><div class="col-lg-4"><div class="panel floating p-4"><div class="section-title"><span class="bar"></span><h2 class="h6 mb-0">Fair, transparent matching</h2></div><p class="text-soft mb-0">Review your skills, experience and education against each job's stated criteria.</p></div></div></div></div></header>
+<main class="container container-app py-5"><div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h5 mb-0">@Model.Jobs.Count open position(s)</h2></div><div class="d-flex flex-column gap-3">
+@if (Model.Jobs.Count == 0) { <div class="empty-state"><i class="bi bi-inbox"></i><p>No open jobs match your search.</p></div> }
+@foreach (var job in Model.Jobs)
+{
+    <a asp-controller="Jobs" asp-action="Details" asp-route-id="@job.Id" class="job-card d-block"><div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><div><div class="job-title">@job.Title</div><div class="job-meta mt-2"><span><i class="bi bi-geo-alt"></i> @job.Location</span><span><i class="bi bi-briefcase"></i> @job.MinYearsExperience+ years</span><span><i class="bi bi-calendar"></i> Closes @job.ClosingDate.ToString("MMM d, yyyy")</span></div></div><span class="badge badge-stage bg-shortlisted">@job.EmploymentType</span></div><div class="chip-row mt-3">@foreach (var skill in job.Skills) { <span class="skill-chip">@skill</span> }</div></a>
+}
+</div></main>

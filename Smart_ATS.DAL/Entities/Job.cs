@@ -20,13 +20,12 @@ namespace Smart_ATS.DAL.Entities
         public JobStatus Status { get; set; } = JobStatus.Draft;
         public DateTime ClosingDate { get; set; }
 
-        // Matching weights — must total 100 (BR-01); validated in the BLL, not here.
+        // Matching weights — must total 100 (BR-01); it used in the BLL
         public int WeightRequired { get; set; } = 50;
         public int WeightPreferred { get; set; } = 15;
         public int WeightExperience { get; set; } = 25;
         public int WeightEducation { get; set; } = 10;
 
-        /// <summary>Bumped whenever weights/skills change on a job that already has applications (FR-JOB-06).</summary>
         public int WeightsVersion { get; set; } = 1;
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

@@ -205,10 +205,10 @@ namespace Smart_ATS.DAL.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("JobId");
-
                     b.HasIndex("CandidateId", "JobId")
                         .IsUnique();
+
+                    b.HasIndex("JobId", "MatchScore", "Status");
 
                     b.ToTable("Applications");
                 });
@@ -309,9 +309,7 @@ namespace Smart_ATS.DAL.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PhoneNumber")
-                        .IsRequired()
-                        .HasMaxLength(15)
-                        .HasColumnType("nvarchar(15)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("bit");

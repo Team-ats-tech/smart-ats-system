@@ -1,0 +1,44 @@
+@using Smart_ATS.BLL.ViewModel.Forms
+@model JobFormViewModel
+@{
+	ViewData["Title"] = Model.Id.HasValue ? "Edit job" : "Create job";
+	var formAction = Model.Id.HasValue ? "EditJob" : "CreateJob";
+}
+<section class="container container-app py-4" style="max-width:1000px;">
+	<div class="mb-4"><h1 class="h3 mb-1">@(Model.Id.HasValue ? "Edit job" : "Create a job")</h1><p class="text-soft mb-0">Set role requirements and matching weights for candidates.</p></div>
+	<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+	<form asp-action="@formAction" asp-route-id="@Model.Id" method="post" data-weight-form>
+		<input asp-for="Id" type="hidden" />
+		<div class="panel p-4 mb-4">
+			<h2 class="h6 mb-3">Job information</h2>
+			<div class="row g-3">
+				<div class="col-md-8"><label asp-for="Title" class="form-label"></label><input asp-for="Title" class="form-control" /><span asp-validation-for="Title" class="text-danger small"></span></div>
+				<div class="col-md-4"><label asp-for="EmploymentType" class="form-label">Work type</label><select asp-for="EmploymentType" asp-items="Html.GetEnumSelectList<EmploymentType>()" class="form-select"></select></div>
+				<div class="col-md-6"><label asp-for="Location" class="form-label"></label><input asp-for="Location" class="form-control" /><span asp-validation-for="Location" class="text-danger small"></span></div>
+				<div class="col-md-3"><label asp-for="MinYearsExperience" class="form-label">Minimum experience (years)</label><input asp-for="MinYearsExperience" class="form-control" /></div>
+				<div class="col-md-3"><label asp-for="MinEducationLevel" class="form-label">Minimum education</label><select asp-for="MinEducationLevel" asp-items="Html.GetEnumSelectList<EducationLevel>()" class="form-select"></select></div>
+				<div class="col-md-4"><label asp-for="ClosingDate" class="form-label"></label><input asp-for="ClosingDate" type="date" class="form-control" /></div>
+				<div class="col-12"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" rows="5" class="form-control"></textarea><span asp-validation-for="Description" class="text-danger small"></span></div>
+			</div>
+		</div>
+		<div class="panel p-4 mb-4">
+			<h2 class="h6 mb-1">Skills</h2><p class="text-faint small">Choose skills from the approved dictionary.</p>
+			<div class="row g-4"><div class="col-md-6"><h3 class="small fw-800">Required</h3><div class="row row-cols-1 row-cols-lg-2 g-2">
+				@foreach (var skill in Model.AvailableSkills) { <label class="form-check"><input class="form-check-input" type="checkbox" name="RequiredSkillIds" value="@skill.Id" checked="@Model.RequiredSkillIds.Contains(skill.Id)" /><span class="form-check-label">@skill.Name <small class="text-faint">@skill.Category</small></span></label> }
+			</div></div><div class="col-md-6"><h3 class="small fw-800">Preferred</h3><div class="row row-cols-1 row-cols-lg-2 g-2">
+				@foreach (var skill in Model.AvailableSkills) { <label class="form-check"><input class="form-check-input" type="checkbox" name="PreferredSkillIds" value="@skill.Id" checked="@Model.PreferredSkillIds.Contains(skill.Id)" /><span class="form-check-label">@skill.Name <small class="text-faint">@skill.Category</small></span></label> }
+			</div></div></div>
+		</div>
+		<div class="panel p-4 mb-4">
+			<h2 class="h6 mb-1">Matching weights</h2><p class="text-faint small">All weights must add up to 100%.</p>
+			@foreach (var item in new[] { ("WeightRequired", "Required skills", Model.WeightRequired), ("WeightPreferred", "Preferred skills", Model.WeightPreferred), ("WeightExperience", "Experience", Model.WeightExperience), ("WeightEducation", "Education", Model.WeightEducation) })
+			{
+				<div class="weight-row"><label class="w-label" for="@item.Item1">@item.Item2</label><input class="form-range" type="range" id="@item.Item1" name="@item.Item1" data-weight min="0" max="100" value="@item.Item3" /><output for="@item.Item1">@item.Item3</output></div>
+			}
+			<div class="weight-total ok mt-3" data-weight-total></div>
+			<button type="button" class="btn btn-outline-ink btn-sm mt-2" data-weight-rebalance>Rebalance weights</button>
+		</div>
+		<div class="d-flex justify-content-between align-items-center flex-wrap gap-2"><a asp-action="Index" class="btn btn-ghost">Cancel</a><label class="form-check"><input asp-for="Publish" class="form-check-input" /><span class="form-check-label">Publish immediately</span></label><button type="submit" class="btn btn-seal">@(Model.Id.HasValue ? "Save changes" : "Save job")</button></div>
+	</form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

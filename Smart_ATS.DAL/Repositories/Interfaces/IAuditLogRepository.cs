@@ -7,7 +7,7 @@ namespace Smart_ATS.DAL.Repositories.Interfaces
     {
         Task<IEnumerable<AuditLog>> SearchAsync(string? userId, string? action, DateTime? from, DateTime? to);
 
-        /// <summary>Convenience one-liner other layers call to append an entry without building the object by hand.</summary>
+        // Convenience one-liner other layers call to append an entry without building the object by hand
         Task LogAsync(string? userId, string action, string entityType, string entityId, string? ipAddress, string? details);
     }
 }

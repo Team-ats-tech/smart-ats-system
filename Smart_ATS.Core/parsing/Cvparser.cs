@@ -25,7 +25,7 @@ namespace Smart_ATS.Core.Parsing
             var email = ContactInfoExtractor.ExtractEmail(text);
             var phone = ContactInfoExtractor.ExtractPhone(text);
 
-            // FR-PARSE-11: warn the candidate when extraction looks weak.
+            // FR-PARSE-11: warn  candidate when extraction looks weak.
             var isWeak = skills.Count == 0 || years == 0;
 
             return new ParsedCvDate

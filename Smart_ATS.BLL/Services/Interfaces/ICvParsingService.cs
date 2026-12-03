@@ -1,9 +1,10 @@
-//namespace SATS.Services
-//{
-//    public interface ICvParsingService
-//    {
-//        // Saves the uploaded file and returns (relativePath, extractedText)
-//        Task<(string RelativePath, string ExtractedText)> SaveAndExtractAsync(IFormFile file, string webRootPath);
-//        string ExtractText(string filePath);
-//    }
-//}
+using Smart_ATS.Core.Models;
+
+namespace Smart_ATS.BLL.Services.Interfaces
+{
+
+    public interface ICvParsingService
+    {
+        Task<ParsedCvDate> ParseAsync(Stream fileStream, string fileName);
+    }
+}

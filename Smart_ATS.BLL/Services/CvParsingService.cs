@@ -1,88 +1,39 @@
-//using DocumentFormat.OpenXml.Packaging;
-//using System.Text;
-////using UglyToad.PdfPig;
+using Smart_ATS.BLL.Services.Interfaces;
+using Smart_ATS.Core.Models;
+using Smart_ATS.Core.Parsing;
+using Smart_ATS.DAL.Repositories.Interfaces;
 
-//namespace SATS.Services
-//{
-//    public class CvParsingService : ICvParsingService
-//    {
-//        private static readonly HashSet<string> AllowedExtensions = new(StringComparer.OrdinalIgnoreCase) { ".pdf", ".docx" };
-//        private const long MaxFileSizeBytes = 5 * 1024 * 1024; // 5 MB
+namespace Smart_ATS.BLL.Services
+{
 
-//        public async Task<(string RelativePath, string ExtractedText)> SaveAndExtractAsync(IFormFile file, string webRootPath)
-//        {
-//            if (file == null || file.Length == 0)
-//                throw new InvalidOperationException("No file was uploaded.");
+    public class CvParsingService : ICvParsingService
+    {
+        private readonly ICvParser _cvParser;
+        private readonly ISkillRepository _skillRepository;
 
-//            if (file.Length > MaxFileSizeBytes)
-//                throw new InvalidOperationException("File size exceeds the 5 MB limit.");
+        public CvParsingService(ICvParser cvParser, ISkillRepository skillRepository)
+        {
+            _cvParser = cvParser;
+            _skillRepository = skillRepository;
+        }
 
-//            var extension = Path.GetExtension(file.FileName);
-//            if (!AllowedExtensions.Contains(extension))
-//                throw new InvalidOperationException("Only PDF and DOCX files are allowed.");
+        public async Task<ParsedCvDate> ParseAsync(Stream fileStream, string fileName)
+        {
+            ArgumentNullException.ThrowIfNull(fileStream);
+            ArgumentException.ThrowIfNullOrWhiteSpace(fileName);
+            if (!fileStream.CanRead)
+                throw new ArgumentException("The CV stream must be readable.", nameof(fileStream));
 
-//            var uploadsFolder = Path.Combine(webRootPath, "uploads", "cvs");
-//            Directory.CreateDirectory(uploadsFolder);
+            var skills = await _skillRepository.GetActiveAsync();
+            var dictionary = skills
+                .Select(skill => new SkillDictionaryEntry
+                {
+                    CanonicalName = skill.Name,
+                    Aliases = skill.Aliases.Select(alias => alias.Alias).ToArray()
+                })
+                .ToArray();
 
-//            var uniqueFileName = $"{Guid.NewGuid()}{extension}";
-//            var fullPath = Path.Combine(uploadsFolder, uniqueFileName);
-
-//            using (var stream = new FileStream(fullPath, FileMode.Create))
-//            {
-//                await file.CopyToAsync(stream);
-//            }
-
-//            var text = ExtractText(fullPath);
-//            var relativePath = Path.Combine("uploads", "cvs", uniqueFileName).Replace("\\", "/");
-//            return (relativePath, text);
-//        }
-
-//        public string ExtractText(string filePath)
-//        {
-//            var extension = Path.GetExtension(filePath);
-//            return extension.ToLowerInvariant() switch
-//            {
-//                ".pdf" => ExtractFromPdf(filePath),
-//                ".docx" => ExtractFromDocx(filePath),
-//                _ => string.Empty
-//            };
-//        }
-
-//        private static string ExtractFromPdf(string filePath)
-//        {
-//            var sb = new StringBuilder();
-//            using (var document = PdfDocument.Open(filePath))
-//            {
-//                foreach (var page in document.GetPages())
-//                {
-//                    sb.AppendLine(page.Text);
-//                }
-//            }
-//            return Normalize(sb.ToString());
-//        }
-
-//        private static string ExtractFromDocx(string filePath)
-//        {
-//            var sb = new StringBuilder();
-//            using (var doc = WordprocessingDocument.Open(filePath, false))
-//            {
-//                var body = doc.MainDocumentPart?.Document?.Body;
-//                if (body != null)
-//                {
-//                    sb.Append(body.InnerText);
-//                }
-//            }
-//            return Normalize(sb.ToString());
-//        }
-
-//        // Collapse whitespace so skill matching is more reliable
-//        private static string Normalize(string text)
-//        {
-//            if (string.IsNullOrWhiteSpace(text))
-//                return string.Empty;
-
-//            var normalized = System.Text.RegularExpressions.Regex.Replace(text, @"\s+", " ");
-//            return normalized.Trim();
-//        }
-//    }
-//}
+            return _cvParser.Parse(fileStream, fileName, dictionary);
+        }
+    }
+}

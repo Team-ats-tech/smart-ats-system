@@ -1,0 +1,22 @@
+@using Smart_ATS.BLL.ViewModel.Authentications
+@model LoginViewModel
+@{
+	ViewData["Title"] = "Sign in";
+}
+<section class="container container-app py-5" style="max-width:560px;">
+	<div class="panel p-4 p-md-5">
+		<div class="section-title"><span class="bar"></span><h1 class="h4 mb-0">Welcome back</h1></div>
+		<p class="text-soft mb-4">Sign in to continue to Smart ATS.</p>
+		@if (TempData["Success"] is string success) { <div class="alert alert-success">@success</div> }
+		<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+		<form asp-action="Login" method="post">
+			<input asp-for="ReturnUrl" type="hidden" />
+			<div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" autocomplete="username" /><span asp-validation-for="Email" class="text-danger small"></span></div>
+			<div class="mb-3"><label asp-for="Password" class="form-label"></label><input asp-for="Password" class="form-control" autocomplete="current-password" /><span asp-validation-for="Password" class="text-danger small"></span></div>
+			<div class="form-check mb-4"><input asp-for="RememberMe" class="form-check-input" /><label asp-for="RememberMe" class="form-check-label text-soft"></label></div>
+			<button type="submit" class="btn btn-seal w-100">Sign in</button>
+		</form>
+		<p class="text-center text-soft mt-4 mb-0">No account yet? <a asp-action="Register">Create one</a></p>
+	</div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

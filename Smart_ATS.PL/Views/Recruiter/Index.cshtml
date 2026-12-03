@@ -1,0 +1,37 @@
+@using Smart_ATS.BLL.ViewModel.Dashboards
+@model RecruiterDashboardViewModel
+@{
+	ViewData["Title"] = "Recruiter dashboard";
+}
+<section class="container container-app py-4">
+	<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+		<div><h1 class="h3 mb-1">Recruiter dashboard</h1><p class="text-soft mb-0">Manage your openings and review applicants.</p></div>
+		<a asp-action="CreateJob" class="btn btn-seal"><i class="bi bi-plus-lg"></i> Create a job</a>
+	</div>
+	<div class="panel">
+		<div class="panel-head"><h2>Your jobs</h2><span class="text-faint small">@Model.Jobs.Count listing(s)</span></div>
+		@if (Model.Jobs.Count == 0)
+		{
+			<div class="empty-state"><i class="bi bi-briefcase"></i><p>You have not posted a job yet.</p><a asp-action="CreateJob" class="btn btn-seal">Create your first job</a></div>
+		}
+		else
+		{
+			<div class="table-responsive"><table class="table-ledger mb-0"><thead><tr><th>Position</th><th>Location</th><th>Applicants</th><th>Status</th><th>Closes</th><th>Actions</th></tr></thead><tbody>
+			@foreach (var job in Model.Jobs)
+			{
+				<tr>
+					<td><a asp-controller="Jobs" asp-action="Details" asp-route-id="@job.Id" class="fw-800">@job.Title</a></td>
+					<td>@job.Location</td><td>@job.Applicants</td><td>@job.Status</td><td>@job.ClosingDate.ToString("MMM d, yyyy")</td>
+					<td><a asp-action="EditJob" asp-route-id="@job.Id" class="btn btn-sm btn-outline-ink">Edit</a>
+						@if (job.Status == JobStatus.Open) { <form asp-action="CloseJob" asp-route-id="@job.Id" method="post" class="d-inline"><button class="btn btn-sm btn-danger-soft" type="submit">Close</button></form> }
+					</td>
+				</tr>
+				@if (job.Candidates.Count > 0)
+				{
+					<tr><td colspan="6"><div class="d-flex flex-wrap gap-2">@foreach(var candidate in job.Candidates.OrderByDescending(item => item.MatchScore)){<a asp-controller="Applications" asp-action="Details" asp-route-id="@candidate.Id" class="btn btn-sm btn-outline-ink">@candidate.CandidateName · @candidate.MatchScore% · @candidate.Status</a>}</div></td></tr>
+				}
+			}
+			</tbody></table></div>
+		}
+	</div>
+</section>

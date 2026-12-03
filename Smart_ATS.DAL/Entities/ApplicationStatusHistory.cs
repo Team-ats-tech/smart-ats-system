@@ -20,7 +20,7 @@ namespace Smart_ATS.DAL.Entities
 
         public string? Note { get; set; }
 
-        /// <summary>Required only when ToStatus == Rejected (FR-PIPE-03).</summary>
+        // Required only when ToStatus == Rejected (FR-PIPE-03)
         public string? RejectionReason { get; set; }
     }
 }

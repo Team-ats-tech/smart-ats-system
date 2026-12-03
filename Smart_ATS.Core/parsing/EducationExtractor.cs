@@ -2,10 +2,10 @@
 
 namespace Smart_ATS.Core.Parsing
 {
-    /// <summary>Finds the highest education level mentioned in the CV text via keyword matching (FR-PARSE-06).</summary>
+    //Find highest education level mentioned in the CV text from keyword matching (FR-PARSE-06)
     public static class EducationExtractor
     {
-        // Checked from highest to lowest; the first match found is the highest level mentioned.
+        // Checked from highest to lowest;  first match found is  highest level found
         private static readonly (EducationLevel Level, string[] Keywords)[] LevelKeywords =
         {
             (EducationLevel.Doctorate, new[] { "phd", "ph.d", "doctorate", "doctoral" }),

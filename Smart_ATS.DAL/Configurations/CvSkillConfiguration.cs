@@ -8,7 +8,7 @@ namespace Smart_ATS.DAL.Configurations
     {
         public void Configure(EntityTypeBuilder<CvSkill> builder)
         {
-            //(composite key)
+            // composite key
             builder.HasKey(cs => new { cs.CvId, cs.SkillId });
 
             builder.HasOne(cs => cs.Cv)

@@ -1,6 +1,19 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model MatchPreviewPageViewModel
 @{
+    ViewData["Title"] = "Match preview";
+    var result = Model.Result;
 }
+<section class="container container-app py-4"><p><a asp-controller="Jobs" asp-action="Details" asp-route-id="@Model.Job.Id"><i class="bi bi-arrow-left"></i> @Model.Job.Title</a></p><div class="panel p-4 p-md-5"><div class="d-flex justify-content-between align-items-start flex-wrap gap-4"><div><h1 class="h3">Your match preview</h1><p class="text-soft">An advisory comparison against the published job criteria.</p></div>@if (result?.Score is int score){<div class="score-stamp @(score >= 80 ? "tier-high" : score >= 60 ? "tier-mid" : "tier-low")" style="--pct:@score"><div class="stamp-inner"><div class="stamp-num">@score</div><div class="stamp-lbl">@result.MatchLevel</div></div></div>}</div>
+@if (result is null)
+{
+    <div class="alert alert-info">@(User.IsInRole("Candidate") ? "Upload a CV to see your personal match report." : "Sign in as a candidate and upload a CV to view your personal match report.")</div>
+    @if (User.IsInRole("Candidate")) { <a asp-controller="Candidate" asp-action="Index" class="btn btn-seal">Go to my CVs</a> } else if (User.Identity?.IsAuthenticated != true) { <a asp-controller="Account" asp-action="Login" class="btn btn-seal">Sign in</a> }
+}
+else
+{
+    @if (result.IsUndetermined) { <div class="alert alert-warning">There is not enough job criteria to calculate a score.</div> }
+    <div class="row g-4 mt-2"><div class="col-md-6"><h2 class="h6">Criteria breakdown</h2>@foreach (var item in result.Breakdown.Where(row => row.IsApplicable)){<div class="crit-row"><div class="crit-label">@item.CriterionName</div><div class="crit-bar"><span style="width:@(item.PartialScore * 100)%"></span></div><div class="crit-val">@Math.Round(item.PartialScore * 100)%</div></div>}</div><div class="col-md-6"><h2 class="h6">Skills found in your CV</h2><div class="chip-row">@foreach(var skill in result.MatchedRequiredSkills.Concat(result.MatchedPreferredSkills)){<span class="skill-chip skill-chip--matched"><i class="bi bi-check-lg"></i>@skill</span>}@foreach(var skill in result.MissingRequiredSkills.Concat(result.MissingPreferredSkills)){<span class="skill-chip skill-chip--missing"><i class="bi bi-x-lg"></i>@skill</span>}</div><p class="text-soft mt-3">Experience gap: @result.ExperienceGapYears.ToString("0.#") year(s). Education requirement: @(result.EducationRequirementMet ? "met" : "not met").</p></div></div>
+    <form asp-action="Apply" asp-route-id="@Model.Job.Id" method="post" class="mt-4"><button type="submit" class="btn btn-seal" disabled="@(result.IsUndetermined)">Apply with my CV</button></form>
+}
+</div></section>
 

@@ -1,7 +1,7 @@
 namespace Smart_ATS.DAL.Enums
 {
 
-    /// <summary>Job lifecycle states (FR-JOB-04). Only Open jobs are visible to candidates.</summary>
+    //Job lifecycle states (FR-JOB-04). Only Open jobs are visible to candidates
     public enum JobStatus
     {
         Draft = 0,

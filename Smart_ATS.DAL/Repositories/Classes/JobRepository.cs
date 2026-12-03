@@ -13,8 +13,10 @@ namespace Smart_ATS.DAL.Repositories.Classes
 
         public async Task<IEnumerable<Job>> GetOpenJobsAsync() =>
             await context.Jobs
-                .Where(j => j.Status == JobStatus.Open)
-                .OrderByDescending(j => j.CreatedAt)
+                .Include(job => job.JobSkills)
+                    .ThenInclude(jobSkill => jobSkill.Skill)
+                .Where(job => job.Status == JobStatus.Open)
+                .OrderByDescending(job => job.CreatedAt)
                 .ToListAsync();
 
         public async Task<IEnumerable<Job>> GetByRecruiterAsync(string recruiterId) =>

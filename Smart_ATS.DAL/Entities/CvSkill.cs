@@ -11,7 +11,6 @@ namespace Smart_ATS.DAL.Entities
         public int SkillId { get; set; }
         public Skill Skill { get; set; } = null!;
 
-        /// <summary>Declared skills never count toward the match score (BR-07 / FR-PARSE-08).</summary>
         public CvSkillSource Source { get; set; }
     }
 }

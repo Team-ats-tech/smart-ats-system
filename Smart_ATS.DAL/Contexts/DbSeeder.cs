@@ -3,20 +3,13 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Smart_ATS.DAL.Entities;
 using Smart_ATS.DAL.Enums;
-using Smart_ATS.DAL.Contexts;
 
-namespace SmartATS.DAL.Contexts
+namespace Smart_ATS.DAL.Contexts
 {
 
-    /// <summary>
-    /// Seeds Identity roles, a default admin account, and the skills dictionary (FR-ADMIN-04 asks for
-    /// at least 200 skills on first run — this ships 210, grouped into 12 categories, plus a handful of
-    /// common aliases). Call InitializeAsync once at startup, right after the database is migrated.
-    ///
-    /// In Program.cs:
-    ///   using var scope = app.Services.CreateScope();
-    ///   await DbInitializer.InitializeAsync(scope.ServiceProvider);
-    /// </summary>
+    // Seeds Identity roles, a default admin, recruiter, and candidate accounts default, and skills dictionary 
+    // (FR-ADMIN-04 -> ships 210, grouped into 12 categories, plus a handful of common aliases).
+    // Call InitializeAsync once at startup, after  database is migrated.
     public static class DbInitializer
     {
         private static readonly string[] Roles = { "Candidate", "Recruiter", "Admin" };
@@ -31,6 +24,8 @@ namespace SmartATS.DAL.Contexts
 
             await SeedRolesAsync(roleManager);
             await SeedAdminAsync(userManager);
+            await SeedRecruiterAsync(userManager);
+            await SeedCandidateAsync(userManager);
             await SeedSkillsAsync(context);
         }
 
@@ -60,10 +55,60 @@ namespace SmartATS.DAL.Contexts
                 CreatedAt = DateTime.UtcNow
             };
 
-            // Change this password immediately after the first real login.
+            // Change password immediately after first real login.
             var result = await userManager.CreateAsync(admin, "Admin@12345");
             if (result.Succeeded)
                 await userManager.AddToRoleAsync(admin, "Admin");
+        }
+
+        private static async Task SeedRecruiterAsync( UserManager<ApplicationUser> userManager)
+        {
+            const string recruiterEmail = "recruiter@smartats.com";
+
+            if (await userManager.FindByEmailAsync(recruiterEmail) is not null) return;
+
+            var recruiter = new ApplicationUser
+            {
+                UserName = recruiterEmail,
+                Email = recruiterEmail,
+                EmailConfirmed = true,
+                FullName = "System Recruiter",
+                Role = UserRole.Recruiter,
+                ApprovalStatus = ApprovalStatus.Approved,
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow
+            };
+
+            // Change password after first real login.
+            var result = await userManager.CreateAsync(recruiter, "Recruiter@12345");
+
+            if (result.Succeeded)
+                await userManager.AddToRoleAsync(recruiter, "Recruiter");
+            
+        }
+
+        private static async Task SeedCandidateAsync(UserManager<ApplicationUser> userManager)
+        {
+            const string candidateEmail = "candidate@smartats.com";
+            if (await userManager.FindByEmailAsync(candidateEmail) is not null) return;
+
+            var candidate = new ApplicationUser
+            {
+                UserName = candidateEmail,
+                Email = candidateEmail,
+                EmailConfirmed = true,
+                FullName = "System Candidate",
+                Role = UserRole.Candidate,
+                ApprovalStatus = ApprovalStatus.Approved,
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow
+            };
+
+
+            // Change password immediately after first real login.
+            var result = await userManager.CreateAsync(candidate, "Candidate@12345");
+            if (result.Succeeded)
+                await userManager.AddToRoleAsync(candidate, "Candidate");
         }
 
         private static async Task SeedSkillsAsync(AppDBContext context)

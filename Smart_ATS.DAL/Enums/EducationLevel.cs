@@ -1,6 +1,5 @@
 namespace Smart_ATS.DAL.Enums
 {
-    /// <summary>Education levels, ordered exactly as in SRS §6.3 (used to compute the education gap).</summary>
     public enum EducationLevel
     {
         None = 0,

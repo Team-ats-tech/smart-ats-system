@@ -1,4 +1,4 @@
-namespace SmartATS.Core.Optimization
+namespace Smart_ATS.Core.Optimization
 {
 
     public interface IAssignmentOptimizer

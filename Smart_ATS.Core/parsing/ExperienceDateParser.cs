@@ -1,16 +1,8 @@
 ﻿
 using System.Text.RegularExpressions;
 
-namespace Smart_ATS.Core.Parsing
-{
-    /// <summary>
-    /// Finds date ranges in free text (e.g. "2021-2024", "Jan 2022 - Present"), merges overlapping
-    /// ranges so they are never double-counted, and sums the total in years (FR-PARSE-05).
-    ///
-    /// Bare years ("2020", "2023") are always anchored to January 1st of that year, including as a
-    /// range's end — this gives clean, predictable whole-year spans. Verified against SRS §9.2
-    /// TC-PARSE-02 (2020-2023 overlapping with 2022-2024 must total 4 years, not 7).
-    /// </summary>
+namespace Smart_ATS.Core.Parsing { 
+
     public static class ExperienceDateParser
     {
         private static readonly string[] MonthNames =
@@ -52,10 +44,8 @@ namespace Smart_ATS.Core.Parsing
                    t.Equals("now", StringComparison.OrdinalIgnoreCase);
         }
 
-        /// <summary>
-        /// Always anchors to the 1st of the month (or Jan 1st for a bare year) — see the class remarks
-        /// for why this convention gives the correct merged totals instead of calendar-exact math.
-        /// </summary>
+        
+        
         private static DateTime? ParseDate(string text)
         {
             text = text.Trim().TrimEnd('.');

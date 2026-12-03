@@ -5,10 +5,10 @@ namespace Smart_ATS.DAL.Entities
     {
         public int Id { get; set; }
 
-        /// <summary>The canonical, approved name shown everywhere (e.g. "JavaScript").</summary>
+        // name shown everywhere (e.g. "JavaScript") 
         public string Name { get; set; } = string.Empty;
 
-        /// <summary>e.g. "Programming languages", "Frameworks", "Databases", "Tools" (FR-ADMIN-03).</summary>
+        // "Programming languages", "Frameworks", "Databases", "Tools" (FR-ADMIN-03) 
         public string Category { get; set; } = string.Empty;
 
         public bool IsActive { get; set; } = true;

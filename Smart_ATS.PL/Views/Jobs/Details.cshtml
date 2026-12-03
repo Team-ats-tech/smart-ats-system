@@ -1,6 +1,7 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@using Smart_ATS.BLL.ViewModel.Pages
+@model JobDetailsPageViewModel
 @{
+    ViewData["Title"] = Model.Job.Title;
 }
+<section class="container container-app py-4"><p><a asp-controller="Home" asp-action="Index"><i class="bi bi-arrow-left"></i> Browse jobs</a></p><div class="row g-4"><div class="col-lg-8"><div class="panel p-4"><div class="d-flex justify-content-between flex-wrap gap-3"><div><h1 class="h3 mb-2">@Model.Job.Title</h1><div class="job-meta"><span><i class="bi bi-geo-alt"></i> @Model.Job.Location</span><span><i class="bi bi-briefcase"></i> @Model.Job.EmploymentType</span><span><i class="bi bi-people"></i> @Model.ApplicantCount applications</span></div></div><span class="badge badge-stage bg-shortlisted">@Model.Job.Status</span></div><hr /><h2 class="h5">About the role</h2><p class="text-soft">@Model.Job.Description</p><h2 class="h6 mt-4">Required skills</h2><div class="chip-row">@foreach (var skill in Model.RequiredSkills) { <span class="skill-chip">@skill</span> }</div><h2 class="h6 mt-4">Preferred skills</h2><div class="chip-row">@foreach (var skill in Model.PreferredSkills) { <span class="skill-chip">@skill</span> }</div></div></div><aside class="col-lg-4"><div class="panel p-4"><h2 class="h6">Requirements</h2><p class="text-soft mb-2">Experience: @Model.Job.MinYearsExperience+ years</p><p class="text-soft mb-2">Education: @Model.Job.MinEducationLevel</p><p class="text-soft">Apply by: @Model.Job.ClosingDate.ToString("MMM d, yyyy")</p><hr /><a asp-action="MatchPreview" asp-route-id="@Model.Job.Id" class="btn btn-outline-ink w-100 mb-2">Preview my match</a>@if (User.IsInRole("Candidate")){<form asp-action="Apply" asp-route-id="@Model.Job.Id" method="post"><button class="btn btn-seal w-100" type="submit">Apply with my CV</button></form>}else if (!User.Identity?.IsAuthenticated ?? true){<a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Details", "Jobs", new { id = Model.Job.Id })" class="btn btn-seal w-100">Sign in to apply</a>}</div></aside></div></section>
 

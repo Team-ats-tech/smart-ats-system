@@ -1,7 +1,15 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@using Smart_ATS.BLL.ViewModel.Dashboards
+@model AdminDashboardViewModel
 @{
+    ViewData["Title"] = "Admin dashboard";
 }
-
-<
+<section class="container container-app py-4">
+    <div class="mb-4"><h1 class="h3">Administration</h1><p class="text-soft">Review recruiter requests and maintain the approved skill dictionary.</p></div>
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="panel">
+                    <div class="panel-head"><h2>Recruiter requests</h2><span class="badge bg-warning text-dark">@Model.PendingRecruiters.Count pending</span></div>
+                    @if(Model.PendingRecruiters.Count == 0){<div class="empty-state"><i class="bi bi-check2-circle"></i><p>No recruiter requests need review.</p></div>
+                    }else{
+                        <div class="table-responsive"><table class="table-ledger mb-0"><thead><tr><th>Contact</th><th>Company</th><th>Requested</th><th></th></tr></thead><tbody>@foreach(var recruiter in Model.PendingRecruiters){<tr><td>
+                            <div class="fw-800">@recruiter.FullName</div><small>@recruiter.Email</small></td><td>@recruiter.CompanyName</td><td>@recruiter.CreatedAt.ToString("MMM d, yyyy")</td><td class="d-flex gap-2"><form asp-action="ApproveRecruiter" asp-route-id="@recruiter.Id" method="post"><button class="btn btn-sm btn-seal">Approve</button></form><form asp-action="RejectRecruiter" asp-route-id="@recruiter.Id" method="post"><button class="btn btn-sm btn-danger-soft">Reject</button></form></td></tr>}</tbody></table></div>}</div></div><div class="col-lg-5"><div class="panel p-4 mb-4"><h2 class="h5">Add a skill</h2><form asp-action="AddSkill" method="post"><div class="mb-3"><label for="skillName" class="form-label">Skill name</label><input id="skillName" name="Name" class="form-control" required maxlength="100" /></div><div class="mb-3"><label for="skillCategory" class="form-label">Category</label><input id="skillCategory" name="Category" class="form-control" required maxlength="100" /></div><button class="btn btn-seal" type="submit">Add skill</button></form></div><div class="panel"><div class="panel-head"><h2>Active skills</h2><span class="text-faint small">@Model.Skills.Count</span></div><div class="list-group list-group-flush">@foreach(var skill in Model.Skills.Take(30)){<div class="list-group-item bg-transparent d-flex justify-content-between"><span>@skill.Name</span><small class="text-faint">@skill.Category</small></div>}</div></div></div></div></section>

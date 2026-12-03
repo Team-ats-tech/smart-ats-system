@@ -1,7 +1,7 @@
 namespace Smart_ATS.Core.Parsing
 {
 
-    /// <summary>Thrown for a corrupted file, a password-protected PDF, or a scanned image with no extractable text (FR-CV-05).</summary>
+    // Thrown for a corrupted file, a password-protected PDF, or a scanned image with no extractable text (FR-CV-05)
     public class CvParsingException : Exception
     {
         public CvParsingException(string message) : base(message) { }

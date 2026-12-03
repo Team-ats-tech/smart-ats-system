@@ -19,7 +19,7 @@ namespace Smart_ATS.DAL.Configurations
             builder.HasOne(js => js.Skill)
                 .WithMany(s => s.JobSkills)
                 .HasForeignKey(js => js.SkillId)
-                .OnDelete(DeleteBehavior.Restrict); // relation #10 — a skill in use can't vanish from under a job
+                .OnDelete(DeleteBehavior.Restrict); // relation #10 — a skill in use can't be remove from under a job
         }
     }
 }

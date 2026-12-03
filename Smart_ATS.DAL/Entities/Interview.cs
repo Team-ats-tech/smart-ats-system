@@ -13,7 +13,7 @@ namespace Smart_ATS.DAL.Entities
         public DateTime ScheduledAt { get; set; }
         public InterviewMode Mode { get; set; }
 
-        /// <summary>A physical address (InPerson) or a meeting link (Remote).</summary>
+        // (InPerson) or(Remote)
         public string LocationOrLink { get; set; } = string.Empty;
     }
 }

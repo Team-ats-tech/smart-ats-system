@@ -15,26 +15,26 @@ namespace Smart_ATS.DAL.Entities
         public string CandidateId { get; set; } = string.Empty;
         public ApplicationUser Candidate { get; set; } = null!;
 
-        /// <summary>Stored (GUID) file name of the frozen CV copy.</summary>
+        // file name of the frozen CV copy
         public string CvSnapshotFile { get; set; } = string.Empty;
 
-        /// <summary>Frozen extracted data (skills/experience/education) as JSON, taken at submission time.</summary>
+        // extracted data (skills/experience/education), taken at submission time
         public string CvSnapshotData { get; set; } = string.Empty;
 
         public ApplicationStage Status { get; set; } = ApplicationStage.Submitted;
 
-        /// <summary>0–100 snapshot score, frozen at submission and changed only by a confirmed recompute (BR-06).</summary>
+        // 0–100 snapshot score,at submission and changed only by a confirmed recompute (BR-06)
         public int MatchScore { get; set; }
 
-        /// <summary>Full explanatory report (MatchResult from SmartATS.Core), stored as JSON (FR-MATCH-06).</summary>
+        // (MatchResult from SmartATS.Core) (FR-MATCH-06)
         public string MatchReport { get; set; } = string.Empty;
 
         public int WeightsVersionUsed { get; set; }
 
-        /// <summary>True if the candidate manually corrected the parsed experience (FR-PARSE-09).</summary>
+        // True -> candidate manually corrected the parsed experience (FR-PARSE-09)
         public bool YearsEdited { get; set; }
 
-        /// <summary>True if the candidate manually corrected the parsed education (FR-PARSE-09).</summary>
+        // True -> candidate manually corrected the parsed education (FR-PARSE-09)
         public bool EducationEdited { get; set; }
 
         public DateTime SubmittedAt { get; set; } = DateTime.UtcNow;

@@ -6,7 +6,7 @@ public interface ISkillRepository : IGenericRepository<Skill>
 {
     Task<IEnumerable<Skill>> GetActiveAsync();
 
-    /// <summary>Case-insensitive lookup by canonical name OR any of its aliases (FR-PARSE-03/04).</summary>
+    // Case-insensitive lookup by canonical name OR any of its aliases (FR-PARSE-03/04)
     Task<Skill?> FindByNameOrAliasAsync(string text);
 
     Task<bool> AliasExistsAsync(string alias);

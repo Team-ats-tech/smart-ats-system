@@ -3,19 +3,21 @@ namespace Smart_ATS.Core.Models
 
     public class CriterionBreakdown
     {
-        public string CriterionName { get; init; } = string.Empty; // "Required skills", "Preferred skills", "Experience", "Education"
+        // "Required, "Preferred, Experience, Education" Skills
+        public string CriterionName { get; init; } = string.Empty;
+
+        // 0..1 — not good when IsApplicable is false.
         public bool IsApplicable { get; init; }
 
-        /// <summary>0..1 — meaningless when IsApplicable is false.</summary>
         public double PartialScore { get; init; }
 
-        /// <summary>The ORIGINAL weight from the job, before any reallocation (SRS §6.4).</summary>
+        //The origin weight from  job, before any reallocation (SRS #6.4).
         public int Weight { get; init; }
 
-        /// <summary>The weight AFTER reallocation among the applicable criteria only (SRS §6.5).</summary>
+        //The weight after reallocation between applicable criteria only (SRS #6.5).
         public double EffectiveWeight { get; init; }
 
-        /// <summary>Points this criterion contributes to the final 0–100 score.</summary>
+        // contributes to the final 0–100 score
         public double PointContribution { get; init; }
     }
 }

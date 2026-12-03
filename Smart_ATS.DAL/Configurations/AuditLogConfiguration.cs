@@ -12,7 +12,7 @@ namespace Smart_ATS.DAL.Configurations
             builder.HasOne(a => a.User)
                 .WithMany()
                 .HasForeignKey(a => a.UserId)
-                .OnDelete(DeleteBehavior.SetNull); // relation #7 — stays anonymous (BR-09)
+                .OnDelete(DeleteBehavior.SetNull); // relation #7 — stay anonymous (BR-09)
 
         }
     }

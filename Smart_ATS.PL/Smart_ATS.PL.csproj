@@ -18,4 +18,10 @@
     <ProjectReference Include="..\Smart_ATS.BLL\Smart_ATS.BLL.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Reference Include="Smart_ATS.BLL">
+      <HintPath>..\Smart_ATS.BLL\bin\Debug\net10.0\Smart_ATS.BLL.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
 </Project>

@@ -12,13 +12,12 @@ namespace Smart_ATS.DAL.Entities
         public string FullName { get; set; } = string.Empty;
         public UserRole Role { get; set; }
 
-        // Recruiter-only fields
+        // Recruiter-only 
         public string? CompanyName { get; set; }
         public ApprovalStatus ApprovalStatus { get; set; } = ApprovalStatus.Approved;
 
         public bool IsActive { get; set; } = true;
 
-        /// <summary>When the user accepted the data-processing consent (FR-PRIV-01). Null = not given yet.</summary>
         public DateTime? ConsentAcceptedAt { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
