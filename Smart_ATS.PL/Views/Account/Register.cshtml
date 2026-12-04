@@ -15,21 +15,31 @@
 			<div class="mb-3 d-none" id="companyField"><label asp-for="CompanyName" class="form-label"></label><input asp-for="CompanyName" class="form-control" /><span asp-validation-for="CompanyName" class="text-danger small"></span></div>
 			<div class="mb-3"><label asp-for="Password" class="form-label"></label><input asp-for="Password" class="form-control" data-strength-input data-strength-bar="#passwordBar" data-strength-label="#passwordLabel" autocomplete="new-password" /><div class="progress mt-2" style="height:5px"><div class="progress-bar" id="passwordBar"></div></div><div class="small text-faint" id="passwordLabel"></div><span asp-validation-for="Password" class="text-danger small"></span></div>
 			<div class="mb-3"><label asp-for="ConfirmPassword" class="form-label"></label><input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" /><span asp-validation-for="ConfirmPassword" class="text-danger small"></span></div>
-			<div class="form-check mb-4"><input asp-for="ConsentAccepted" class="form-check-input" /><label asp-for="ConsentAccepted" class="form-check-label text-soft">I accept the privacy policy and consent to my data being processed for recruitment.</label><span asp-validation-for="ConsentAccepted" class="text-danger small d-block"></span></div>
-			<button type="submit" class="btn btn-seal w-100">Create account</button>
+			<div class="form-check mb-4">
+				@if (Model.ConsentAccepted)
+				{
+					<input type="checkbox" class="form-check-input" id="ConsentAccepted" name="ConsentAccepted" value="true" checked="checked" />
+				}
+				else
+				{
+					<input type="checkbox" class="form-check-input" id="ConsentAccepted" name="ConsentAccepted" value="true" />
+				}
+				<input type="hidden" name="ConsentAccepted" value="false" />
+				<label class="form-check-label text-soft" for="ConsentAccepted">I accept the privacy policy and consent to my data being processed for recruitment.</label>
+				<span asp-validation-for="ConsentAccepted" class="text-danger small d-block"></span>
+			</div>			<button type="submit" class="btn btn-seal w-100">Create account</button>
 		</form>
 		<p class="text-center text-soft mt-4 mb-0">Already registered? <a asp-action="Login">Sign in</a></p>
 	</div>
-</section>
-@section Scripts {
-	<partial name="_ValidationScriptsPartial" />
-	<script>
-		const recruiterToggle = document.getElementById("isRecruiter") as HTMLInputElement | null;
-		const companyField = document.getElementById("companyField") as HTMLDivElement | null;
-		if (recruiterToggle && companyField) {
-			function updateCompanyField() { companyField.classList.toggle("d-none", !recruiterToggle!.checked); }
-			recruiterToggle.addEventListener("change", updateCompanyField);
-			updateCompanyField();
-		}
-	</script>
-}
+	@section Scripts {
+		<partial name="_ValidationScriptsPartial" />
+		<script>
+			const recruiterToggle = document.getElementById("isRecruiter");
+			const companyField = document.getElementById("companyField");
+			if (recruiterToggle && companyField) {
+				function updateCompanyField() { companyField.classList.toggle("d-none", !recruiterToggle.checked); }
+				recruiterToggle.addEventListener("change", updateCompanyField);
+				updateCompanyField();
+			}
+		</script>
+	}
