@@ -58,6 +58,5 @@ jobs:
         uses: azure/webapps-deploy@v3
         with:
           app-name: smart-ats
-          slot-name: Production
           package: ./publish
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_5C04FC0B7BFA43C5A5695E5B8C8EF58A }}
