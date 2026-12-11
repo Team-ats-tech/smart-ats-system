@@ -23,7 +23,8 @@ namespace Smart_ATS.PL
             {
                 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
                     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is not configured.");
-                options.UseSqlServer(connectionString);
+                options.UseSqlServer(connectionString, sql =>
+                    sql.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null));
             });
 
             builder.Services.AddScoped<IJobRepository, JobRepository>();
@@ -39,11 +40,15 @@ namespace Smart_ATS.PL
             builder.Services.AddScoped<IMatchResultService, MatchResultService>();
             builder.Services.AddScoped<ICvParsingService, CvParsingService>();
             builder.Services.AddScoped<ISkillExtractionService, SkillExtractionService>();
+            var cvPath = builder.Configuration["CvStoragePath"]
+                ?? Path.Combine(builder.Environment.ContentRootPath, "App_Data", "cvs");
+            Directory.CreateDirectory(cvPath);
+
             builder.Services.AddScoped<ICandidateCvService>(services => new CandidateCvService(
                 services.GetRequiredService<ICandidateCvRepository>(),
                 services.GetRequiredService<ISkillRepository>(),
                 services.GetRequiredService<ICvParsingService>(),
-                Path.Combine(builder.Environment.ContentRootPath, "App_Data", "cvs")));
+                cvPath));
 
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
             {

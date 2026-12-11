@@ -84,9 +84,7 @@ namespace Smart_ATS.Core.Matcing
             };
         }
 
-        /// <summary>
         /// #6.3: 1 if the CV achieve the requirement, else 1 - (0.5 × level gap), floored at 0.
-        /// </summary>
         private static double ComputeEducationScore(EducationLevel required, EducationLevel actual)
         {
             if (actual >= required) return 1.0;
@@ -94,9 +92,7 @@ namespace Smart_ATS.Core.Matcing
             return Math.Max(0, 1.0 - 0.5 * gap);
         }
 
-        /// <summary>
         /// #6.8 — for display only, no for filtering and no for automated decisions (BR-05).
-        /// </summary>
         private static string DescribeLevel(int? score) => score switch
         {
             null => "Undetermined",
